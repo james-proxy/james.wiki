@@ -11,6 +11,6 @@ Two different ssl-related files are required: a "CA" key, and a "CA" certificate
 Assuming `openssl` on your machine, run the following:
 ```
 openssl genrsa -out root-ca.key.pem 2048
-openssl req -x509 -new -nodes -key root-ca.key.pem -days 1024 -out root-ca.crt.pem -subj "/O=ACME Signing Authority Inc/CN=example.com"
+openssl req -x509 -new -nodes -key root-ca.key.pem -days 1024 -out root-ca.crt.pem -subj "/O=James Proxy Signing Authority"
 ```
 Put `root-ca.key.pem` and `root-ca.crt.pem` in the same directory as the `James` executable. Have `root-ca.crt.pem` imported into each device/browser that proxies through James.
