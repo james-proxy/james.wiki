@@ -1,9 +1,10 @@
 # Is James already proxying HTTPS requests?
-If James is unable to act as an HTTPS proxy, it will print the following:
-```
-Not proxying HTTPS, missing key or certificate
-```
-If that message isn't printed, then James is already proxying HTTPs requests properly (or PR [#28](https://github.com/uxebu/james/pull/28) isn't merged in yet).
+If you look at the footer, there's a section that will show you the state of the proxy:
+
+![](http://imgur.com/cqXrJ5A.png) shows that HTTPS is not working
+
+![](http://i.imgur.com/5XxEtL9.png) means that everything is OK, including HTTPS
+
 
 # James isn't "doing the HTTPS", what do I do?
 Two different ssl-related files are required: a "CA" key, and a "CA" certificate. For details why, see Hoxy's details [here](http://greim.github.io/hoxy/#intercept-https) and [here](http://greim.github.io/hoxy/#https-proxying).
