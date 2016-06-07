@@ -14,4 +14,7 @@ Assuming `openssl` on your machine, run the following:
 openssl genrsa -out root-ca.key.pem 2048
 openssl req -x509 -new -nodes -key root-ca.key.pem -days 1024 -out root-ca.crt.pem -subj "/O=James Proxy Signing Authority"
 ```
-Put `root-ca.key.pem` and `root-ca.crt.pem` in the same directory as the `James` executable. Have `root-ca.crt.pem` imported into each device/browser that proxies through James.
+Import `root-ca.crt.pem` into each device/browser that proxies through James. Additionally, put the files in James' `config` directory. This directory is different for each OS:
+* Linux: `$HOME/.config/james/`
+* Mac: `$HOME/.config/james/`
+* Windows: `$HOME/AppData/Roaming/james/`
