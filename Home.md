@@ -1,20 +1,20 @@
 # SSL Proxying
 
 ## Is James already proxying HTTPS requests?
-The footer shows an indicator that shows you the state of the proxy:
+In the bottom right corner, there is an indicator that displays the state of the proxy:
 
 | Indicator | Meaning |
 | --------- | ------ |
-| ![](http://i.imgur.com/5XxEtL9.png) | Everything is OK, including HTTPS :ok_hand: |
-| ![](http://imgur.com/cqXrJ5A.png) | HTTPS is not working, see next section 👇  |
+| ![Proxy: Online](http://i.imgur.com/5XxEtL9.png) | Everything is OK, including HTTPS :ok_hand: |
+| ![Proxy: HTTPS disabled](http://imgur.com/cqXrJ5A.png) | HTTPS is not working, see next section 👇  |
 
 
 ## James isn't "doing the HTTPS", what do I do?
 Two different SSL-related files are required: 
-- a "CA" key: `root-ca.key.pem`
-- and a "CA" certificate: `root-ca.crt.pem`
+- `root-ca.key.pem`: a 'CA' key
+- `root-ca.crt.pem`: a 'CA' certificate
 
-_For information about these files, see Hoxy's details [here](http://greim.github.io/hoxy/#intercept-https) and [here](http://greim.github.io/hoxy/#https-proxying)._
+> For information about these files, see Hoxy's details [here](http://greim.github.io/hoxy/#intercept-https) and [here](http://greim.github.io/hoxy/#https-proxying).
 
 Assuming `openssl` on your machine, run the following:
 ```bash
@@ -26,6 +26,25 @@ This will generate the two required files, `root-ca.key.pem` and `root-ca.crt.pe
 Import `root-ca.crt.pem` into each device/browser that you will be using James with, in order to allow the browsers to trust James and not throw a warning when James proxies HTTPS requests.
 
 Additionally, place both files in James' `config` directory. This directory is different for each OS:
-* Linux: `$HOME/.config/james/`
-* Mac: `$HOME/Library/Application Support/James/`
-* Windows: `%AppData%\james`
+
+| OS | Config directory | 
+| ---- | ----- |
+| Linux | `$HOME/.config/james/` |
+| Mac | `$HOME/Library/Application Support/James/` |
+| Windows | `%AppData%\james\` |
+
+> The above table applies to James versions 1.5.0 and after. Prior to version 1.5.0, these files should be placed in the same directory you extracted James to.
+
+### Do I actually need to do all of this?
+
+Nope, if you're not dealing with HTTPS requests, James will happily proxy HTTP requests without issues.
+
+## Troubleshooting
+
+### HTTPS pages aren't loading at all
+
+This happens when you haven't setup the SSL files necessary to proxy HTTPS requests. See the above section.
+
+### My browser is showing me scary warnings
+
+This is because your browser doesn't trust the certificate James is using to proxy requests with. You need to import the `root-ca.crt.pem` file into your system/browser certificate store(s).
