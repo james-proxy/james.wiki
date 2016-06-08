@@ -16,5 +16,5 @@ openssl req -x509 -new -nodes -key root-ca.key.pem -days 1024 -out root-ca.crt.p
 ```
 Import `root-ca.crt.pem` into each device/browser that proxies through James. Additionally, put the files in James' `config` directory. This directory is different for each OS:
 * Linux: `$HOME/.config/james/`
-* Mac: `$HOME/.config/james/`
+* Mac: `$HOME/Library/Application Support/James/`
 * Windows: `%AppData%\james`
