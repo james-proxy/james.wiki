@@ -31,7 +31,7 @@ Additionally, place both files in James' `config` directory. This directory is d
 | ---- | ----- |
 | Linux | `$HOME/.config/james/` |
 | Mac | `$HOME/Library/Application Support/James/` |
-| Windows | `%AppData%\Local\James\` |
+| Windows | `%AppData%\james\` |
 
 > The above table applies to James versions 1.5.0 and after. Prior to version 1.5.0, these files should be placed in the same directory you extracted James to.
 
